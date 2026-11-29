@@ -1,0 +1,42 @@
+
+from machine import Pin, I2C
+from ina219 import INA219
+import time
+
+# I2C configuration
+i2c = I2C(
+    0,
+    sda=Pin(21),
+    scl=Pin(22),
+    freq=100000
+)
+
+# INA219 initialization
+ina = INA219(i2c=i2c, Rsh=0.1)
+
+print("INA219 Sensor Test")
+print("I2C devices:", [hex(x) for x in i2c.scan()])
+print("-------------------------")
+
+# while True:
+#     voltage = ina.readV()
+#     current = ina.readI()
+#     shunt = ina.readShuntV()
+#     power = ina.readPower()
+
+#     calculated_power = voltage * current
+
+#     print("Bus Voltage :", round(voltage, 4), "V")
+#     print("Current     :", round(current * 1000, 3), "mA")
+#     print("Shunt       :", round(shunt * 1000, 4), "mV")
+#     print("IC Power    :", round(power * 1000, 3), "mW")
+#     print("Calc Power  :", round(calculated_power * 1000, 3), "mW")
+#     print("-------------------------")
+
+#     time.sleep(1)
+while True:
+    print("Bus:", ina.readV(), "V")
+    print("Shunt:", ina.readShuntV(), "V")
+    print("Current:", ina.readI(), "A")
+    print("----------------")
+    time.sleep(1)

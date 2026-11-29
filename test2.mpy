@@ -1,0 +1,13 @@
+# this program is for esp32
+from machine import Pin,I2C
+import sys
+
+sda_pin=Pin(21)
+sclk_pin=Pin(22)
+
+i2c=I2C(sda=sda_pin,scl=sclk_pin)
+
+print(hex(i2c.scan()[0]))
+print(bool(i2c.scan()))
+
+sys.exit()
