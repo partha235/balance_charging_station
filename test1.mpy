@@ -1,4 +1,4 @@
-
+# this proh is to test ina219
 from machine import Pin, I2C
 from ina219 import INA219
 import time
